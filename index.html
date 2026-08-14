@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>B2B Landing — Before / After (AI output vs production-ready)</title>
+<meta name="description" content="The same B2B landing page: typical AI-generated output, and the same content rebuilt to production standard. Same stack, same copy." />
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- AFTER uses a refined editorial pairing; BEFORE deliberately uses generic Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --after-ink:#0b1220; --after-paper:#f6f4ef; --after-accent:#1a5e4a; --after-gold:#c8a86b; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; }
+
+  /* ---------- shared ---------- */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  /* visible focus for every interactive element */
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--after-accent); outline-offset: 3px; border-radius: 4px;
+  }
+  .skip {
+    position:absolute; left:-9999px; top:12px; z-index:100;
+    background:#0b1220; color:#fff; padding:12px 20px; border-radius:8px;
+    font-family:'Instrument Sans',sans-serif; font-size:14px; text-decoration:none;
+  }
+  .skip:focus { left:50%; transform:translateX(-50%); }
+
+  /* ---------- BEFORE (authentic AI-slop B2B — deliberately left as generated) ---------- */
+  .before { font-family: 'Inter', system-ui, sans-serif; background:#ffffff; color:#1f2937; }
+  .before .hero {
+    background: linear-gradient(135deg,#6d28d9 0%,#7c3aed 45%,#a78bfa 100%);
+    color:#fff; text-align:center; padding: 90px 0 96px;
+  }
+  .before .pill { display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.25);
+    padding:6px 14px; border-radius:999px; font-size:13px; margin-bottom:22px; }
+  .before h1 { font-size: 46px; line-height:1.15; font-weight:700; margin:0 auto 18px; max-width:760px; }
+  .before .sub { font-size:18px; opacity:.92; max-width:600px; margin:0 auto 30px; line-height:1.55; }
+  .before .btn-row { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .before .btn1 { background:#fff; color:#7c3aed; border:none; padding:14px 26px; border-radius:8px; font-weight:600; font-size:15px; cursor:pointer; }
+  .before .btn2 { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.6); padding:14px 26px; border-radius:8px; font-weight:600; font-size:15px; cursor:pointer; }
+  .before .logos { text-align:center; padding:42px 0; }
+  .before .logos p { color:#9ca3af; font-size:13px; text-transform:uppercase; letter-spacing:1px; margin-bottom:22px; }
+  .before .logos .row { display:flex; gap:46px; justify-content:center; flex-wrap:wrap; opacity:.55; }
+  .before .logos .row span { font-weight:700; font-size:20px; color:#6b7280; }
+  .before .feats { padding:30px 0 80px; }
+  .before .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .before .card { border:1px solid #e5e7eb; border-radius:12px; padding:28px; text-align:center; }
+  .before .card .ico { width:48px;height:48px;border-radius:10px;background:#ede9fe;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:22px; }
+  .before .card h3 { font-size:18px; font-weight:600; margin:0 0 8px; }
+  .before .card p { font-size:14px; color:#6b7280; line-height:1.6; margin:0; }
+
+  /* ---------- AFTER (premium, executive B2B) ---------- */
+  .after { font-family:'Instrument Sans', sans-serif; background:var(--after-paper); color:var(--after-ink);
+    position:relative; overflow:hidden; }
+  .after::before { content:""; position:absolute; inset:0; pointer-events:none;
+    background-image: radial-gradient(circle at 1px 1px, rgba(11,18,32,.045) 1px, transparent 0);
+    background-size: 26px 26px; mask-image:linear-gradient(180deg,#000 0%,transparent 55%); }
+  .after .topbar { display:flex; align-items:center; justify-content:space-between; padding:26px 0; position:relative; z-index:2; }
+  .after .mark { font-family:'Fraunces',serif; font-size:21px; font-weight:600; letter-spacing:-.01em; display:flex; align-items:center; gap:9px; }
+  .after .mark i { width:10px; height:10px; background:var(--after-accent); border-radius:50%; display:inline-block; box-shadow:0 0 0 4px rgba(26,94,74,.12); }
+  .after .topbar nav { display:flex; gap:30px; font-size:14.5px; }
+  .after .topbar nav a { color:#41506b; text-decoration:none; }
+  .after .topbar nav a:hover { color:var(--after-ink); text-decoration:underline; text-underline-offset:4px; }
+  .after .topbar .cta { background:var(--after-ink); color:#fff; padding:10px 18px; border-radius:8px; font-size:14px; font-weight:500; text-decoration:none; }
+  .after .hero { position:relative; z-index:2; padding:74px 0 36px; display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center; }
+  .after .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--after-accent); font-weight:600; margin-bottom:22px; }
+  .after .eyebrow::before { content:""; width:26px; height:1px; background:var(--after-accent); display:inline-block; }
+  .after h1 { font-family:'Fraunces',serif; font-weight:500; font-size:62px; line-height:1.02; letter-spacing:-.02em; margin:0 0 22px; }
+  .after h1 em { font-style:italic; color:var(--after-accent); }
+  .after .sub { font-size:18px; line-height:1.6; color:#3a475e; max-width:480px; margin:0 0 34px; }
+  .after .btn-row { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .after .btn1 { background:var(--after-ink); color:#fff; padding:15px 26px; border-radius:9px; font-weight:500; font-size:15px; border:none; cursor:pointer; transition:transform .25s ease, box-shadow .25s ease; box-shadow:0 14px 30px -12px rgba(11,18,32,.5); }
+  .after .btn1:hover { transform:translateY(-2px); box-shadow:0 20px 38px -12px rgba(11,18,32,.55); }
+  .after .btn2 { font-size:15px; font-weight:500; color:var(--after-ink); display:flex; align-items:center; gap:8px; text-decoration:none; }
+  .after .btn2 span { width:34px;height:34px;border:1px solid rgba(11,18,32,.2);border-radius:50%;display:flex;align-items:center;justify-content:center; transition:.25s; }
+  .after .btn2:hover span { background:var(--after-ink); color:#fff; }
+  /* hero visual */
+  .after .viz { position:relative; }
+  .after .panel { background:#fff; border:1px solid rgba(11,18,32,.08); border-radius:16px; padding:24px; box-shadow:0 40px 80px -40px rgba(11,18,32,.35); }
+  .after .panel .ph { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .after .panel .ph b { font-family:'Fraunces',serif; font-size:15px; font-weight:600; }
+  .after .panel .ph small { font-size:12px; color:#7a8699; }
+  .after .bars { display:flex; align-items:flex-end; gap:11px; height:120px; padding-top:6px; }
+  .after .bars i { flex:1; background:linear-gradient(180deg,var(--after-accent),#2c7d65); border-radius:5px 5px 0 0; display:block; opacity:.9; }
+  .after .metric { position:absolute; right:-22px; top:-22px; background:var(--after-ink); color:#fff; border-radius:13px; padding:16px 20px; box-shadow:0 24px 44px -18px rgba(11,18,32,.6); }
+  .after .metric b { font-family:'Fraunces',serif; font-size:30px; display:block; line-height:1; }
+  .after .metric b span { color:var(--after-gold); }
+  .after .metric small { font-size:11.5px; color:#aebdd2; letter-spacing:.04em; }
+  /* logos */
+  .after .logos { position:relative; z-index:2; border-top:1px solid rgba(11,18,32,.1); margin-top:46px; padding:30px 0 4px; display:flex; align-items:center; gap:40px; }
+  .after .logos p { font-size:12.5px; color:#6b7688; max-width:150px; line-height:1.45; margin:0; }
+  .after .logos .row { display:flex; gap:42px; flex-wrap:wrap; flex:1; justify-content:space-between; list-style:none; padding:0; margin:0; }
+  .after .logos .row li { font-family:'Fraunces',serif; font-weight:600; font-size:19px; color:#4d5769; }
+  /* feature strip */
+  .after .feats { position:relative; z-index:2; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(11,18,32,.1); border:1px solid rgba(11,18,32,.1); border-radius:16px; overflow:hidden; margin:64px 0 80px; }
+  .after .feats .cell { background:var(--after-paper); padding:32px 28px; transition:background .3s; }
+  .after .feats .cell:hover { background:#fff; }
+  .after .feats .n { font-family:'Fraunces',serif; font-size:13px; color:var(--after-accent); font-weight:600; margin-bottom:30px; display:block; }
+  .after .feats h3 { font-family:'Fraunces',serif; font-weight:500; font-size:21px; margin:0 0 9px; letter-spacing:-.01em; }
+  .after .feats p { font-size:14.5px; color:#3c4860; line-height:1.6; margin:0; }
+
+  /* ---------- toggle bar ---------- */
+  .bar { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); z-index:50;
+    background:#0b1220; border-radius:999px; padding:6px; display:flex; gap:4px;
+    box-shadow:0 20px 50px -16px rgba(0,0,0,.6); font-family:'Instrument Sans',sans-serif; }
+  .bar button { background:transparent; color:#c3cede; border:none; padding:11px 26px; border-radius:999px; font-size:14px; font-weight:600; cursor:pointer; transition:.2s; }
+  .bar button[aria-pressed="true"] { background:#fff; color:#0b1220; }
+  .label { position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:50; font-family:'Instrument Sans',sans-serif;
+    font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#fff; background:rgba(11,18,32,.9);
+    padding:7px 16px; border-radius:999px; backdrop-filter:blur(6px); max-width:calc(100vw - 32px); text-align:center; }
+
+  .reveal { opacity:0; transform:translateY(18px); animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes rise { to { opacity:1; transform:none; } }
+  [data-d="1"]{animation-delay:.05s}[data-d="2"]{animation-delay:.14s}[data-d="3"]{animation-delay:.23s}[data-d="4"]{animation-delay:.32s}[data-d="5"]{animation-delay:.41s}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:1024px){
+    .after h1{font-size:52px}
+    .after .logos .row{gap:26px}
+  }
+  @media(max-width:860px){
+    .after .hero{grid-template-columns:1fr;gap:34px} .after .topbar nav{display:none}
+    .after h1{font-size:44px} .before h1{font-size:34px}
+    .after .feats,.before .grid{grid-template-columns:1fr}
+    .after .logos{flex-direction:column;align-items:flex-start;gap:18px}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 20px}
+    .after h1{font-size:36px} .before h1{font-size:29px}
+    .after .hero{padding:48px 0 24px}
+    .before .hero{padding:64px 0 68px}
+    /* keep the metric card inside the viewport instead of bleeding off the edge */
+    .after .metric{position:static; margin-bottom:16px; display:inline-block}
+    .after .logos .row{gap:20px; justify-content:flex-start}
+    .after .feats{margin:44px 0 56px}
+  }
+  @media(max-width:380px){
+    .after h1{font-size:31px} .before h1{font-size:26px}
+    .after .btn-row .btn1{width:100%}
+  }
+
+  /* ---------- respect reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { animation: none; opacity: 1; transform: none; }
+    .after .btn1, .after .btn2 span, .after .feats .cell { transition: none; }
+    .after .btn1:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<p class="label" id="label" role="status">BEFORE — typical AI-generated build</p>
+
+<main id="main">
+
+<!-- ============ BEFORE — deliberately left exactly as an AI tool produced it ============ -->
+<section class="before" id="before" aria-label="Before: typical AI-generated build">
+  <div class="hero">
+    <div class="wrap">
+      <span class="pill">🚀 Now with AI-powered insights</span>
+      <h1>The Smart Platform for Modern Business Decisions</h1>
+      <p class="sub">Our innovative solution helps your business leverage data to make better decisions, faster. Powerful, scalable, and easy to use.</p>
+      <div class="btn-row">
+        <button class="btn1">Get Started</button>
+        <button class="btn2">Learn More</button>
+      </div>
+    </div>
+  </div>
+  <div class="logos">
+    <div class="wrap">
+      <p>Trusted by industry leaders</p>
+      <div class="row"><span>LOGO</span><span>LOGO</span><span>LOGO</span><span>LOGO</span><span>LOGO</span></div>
+    </div>
+  </div>
+  <div class="feats">
+    <div class="wrap">
+      <div class="grid">
+        <div class="card"><div class="ico">⚡</div><h3>Fast &amp; Reliable</h3><p>Our platform is built for speed and reliability so you can focus on what matters most.</p></div>
+        <div class="card"><div class="ico">🔒</div><h3>Secure</h3><p>Enterprise-grade security keeps your data safe and your business protected at all times.</p></div>
+        <div class="card"><div class="ico">📊</div><h3>Powerful Analytics</h3><p>Get actionable insights with our powerful analytics and reporting dashboard.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AFTER — same content, same stack, rebuilt to production standard ============ -->
+<section class="after" id="after" aria-label="After: rebuilt to production standard" hidden>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="mark"><i aria-hidden="true"></i>Meridian</div>
+      <nav aria-label="Primary">
+        <a href="#main">Platform</a><a href="#main">Solutions</a><a href="#main">Evidence</a><a href="#main">Pricing</a>
+      </nav>
+      <a class="cta" href="#main">Request access</a>
+    </header>
+
+    <div class="hero">
+      <div>
+        <p class="eyebrow reveal" data-d="1">Decision intelligence for the boardroom</p>
+        <h1 class="reveal" data-d="2">The clarity behind every<br><em>high-stakes</em> decision.</h1>
+        <p class="sub reveal" data-d="3">Meridian turns fragmented operational data into a single, defensible line of reasoning, so executive teams commit with conviction, not guesswork.</p>
+        <div class="btn-row reveal" data-d="4">
+          <button class="btn1">Request a private briefing</button>
+          <a class="btn2" href="#main"><span aria-hidden="true">▶</span> Watch the 90-sec overview</a>
+        </div>
+      </div>
+      <div class="viz reveal" data-d="5">
+        <div class="panel">
+          <div class="ph"><b>Decision confidence</b><small>Q3 — live</small></div>
+          <div class="bars" role="img" aria-label="Decision confidence rising across seven quarters, from 46 percent to 84 percent, peaking at 92 percent.">
+            <i style="height:46%"></i><i style="height:62%"></i><i style="height:54%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:92%"></i><i style="height:84%"></i>
+          </div>
+        </div>
+        <p class="metric"><b>+38<span>%</span></b><small>FASTER TIME-TO-DECISION</small></p>
+      </div>
+    </div>
+
+    <div class="logos">
+      <p id="logos-label">The standard for evidence-led leadership teams</p>
+      <ul class="row" aria-labelledby="logos-label">
+        <li>Brunner</li><li>Halden</li><li>Voss&amp;Co</li><li>Meridia</li><li>Northcliff</li>
+      </ul>
+    </div>
+
+    <div class="feats">
+      <div class="cell"><span class="n">01</span><h3>One source of reasoning</h3><p>Every assumption, signal and trade-off mapped to the decision it informs, auditable end to end.</p></div>
+      <div class="cell"><span class="n">02</span><h3>Built for executive trust</h3><p>Boardroom-ready outputs that hold up to scrutiny, with the provenance behind every number.</p></div>
+      <div class="cell"><span class="n">03</span><h3>From data to conviction</h3><p>Move teams from endless debate to aligned commitment in days, not quarters.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ toggle ============ -->
+<div class="bar" role="group" aria-label="Switch between the AI-generated build and the rebuilt version">
+  <button id="bBefore" type="button" aria-pressed="true" onclick="show('before')">Before</button>
+  <button id="bAfter" type="button" aria-pressed="false" onclick="show('after')">After</button>
+</div>
+
+<script>
+  function show(which){
+    var before = document.getElementById('before');
+    var after  = document.getElementById('after');
+    var bB     = document.getElementById('bBefore');
+    var bA     = document.getElementById('bAfter');
+    var label  = document.getElementById('label');
+    var isAfter = which === 'after';
+
+    before.hidden = isAfter;
+    after.hidden  = !isAfter;
+    bB.setAttribute('aria-pressed', String(!isAfter));
+    bA.setAttribute('aria-pressed', String(isAfter));
+    label.textContent = isAfter
+      ? 'AFTER — same content, same stack, production standard'
+      : 'BEFORE — typical AI-generated build';
+
+    // re-trigger reveal animations, unless the visitor prefers reduced motion
+    if (isAfter && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      after.querySelectorAll('.reveal').forEach(function(el){
+        el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+      });
+    }
+    window.scrollTo({ top: 0 });
+  }
+</script>
+</body>
+</html>
